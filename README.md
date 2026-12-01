@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 # ShelfSpace - Library Lending Service
 
@@ -75,3 +76,7 @@ The project follows a layered architecture:
 Learned domain modeling, separation of concerns,
 repository patterns, service-layer business logic,
 exception handling and unit testing.
+=======
+# ShelfSpace-Library-Lending-Service
+A Python-based library lending system demonstrating clean architecture, in-memory storage, business logic, and unit testing using pytest.
+>>>>>>> a3156a5dda163dce1ec2a13d548d146dcd491289
