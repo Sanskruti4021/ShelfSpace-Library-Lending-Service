@@ -13,9 +13,11 @@ class BookRepositoryInterface(Protocol):
     def get(self, isbn):
         ...
 
-    def list_copies(self, isbn):
+    def list(self):
         ...
 
+    def list_copies(self, isbn):
+        ...
 
 class LoanRepositoryInterface(Protocol):
 
@@ -106,3 +108,43 @@ class LibraryService:
         loan.copy.is_available = True
 
         return loan
+
+
+    def search_books(self, query):
+
+        query = query.strip().lower()
+
+        if not query:
+            return []
+
+        results = []
+
+        for book in self.book_repository.list():
+
+            title = book.title.lower()
+            author = book.author.lower()
+
+            score = 0
+
+            if title == query:
+                score += 10
+            elif query in title:
+                score += 5
+
+            if query in author:
+                score += 3
+
+            if score > 0:
+                results.append({
+                    "book": book,
+                    "score": score
+                })
+
+        results = sorted(
+            results,
+            key=lambda item: item["score"],
+            reverse=True
+        )
+
+        return results[:10]
+
